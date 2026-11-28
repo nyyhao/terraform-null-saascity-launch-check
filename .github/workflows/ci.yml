@@ -1,0 +1,27 @@
+name: OpenTofu & Terraform Validate
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_version: 1.8.8
+      - name: Check HCL formatting
+        run: tofu fmt -check -recursive
+      - name: Validate root module
+        run: |
+          tofu init -backend=false
+          tofu validate
+      - name: Validate basic example
+        working-directory: examples/basic
+        run: |
+          tofu init -backend=false
+          tofu validate
