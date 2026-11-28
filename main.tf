@@ -59,16 +59,16 @@ locals {
   )
 
   checks = {
-    https                = local.is_https
-    homepage_http_ok     = local.homepage_ok
-    title_tag            = local.has_title
-    meta_description     = local.has_meta_description
-    og_title             = local.has_og_title
-    og_description       = local.has_og_description
-    og_image             = local.has_og_image
-    robots_txt_ok        = local.robots_ok
-    robots_no_block_all  = !local.robots_blocks_all
-    sitemap_xml_ok       = local.sitemap_ok
+    https               = local.is_https
+    homepage_http_ok    = local.homepage_ok
+    title_tag           = local.has_title
+    meta_description    = local.has_meta_description
+    og_title            = local.has_og_title
+    og_description      = local.has_og_description
+    og_image            = local.has_og_image
+    robots_txt_ok       = local.robots_ok
+    robots_no_block_all = !local.robots_blocks_all
+    sitemap_xml_ok      = local.sitemap_ok
   }
 
   passed_count = length([for k, v in local.checks : k if v])
